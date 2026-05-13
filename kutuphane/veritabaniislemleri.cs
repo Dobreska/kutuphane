@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace kutuphane
 {
-    internal class veritabaniislemleri
+    internal class VeriTabaniIslemleri
     {
         string baglantiCumlesi = ConfigurationManager.ConnectionStrings["kutuphaneBaglantiCumlesi"].ConnectionString;
 
