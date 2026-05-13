@@ -197,7 +197,12 @@ namespace kutuphane
                 {
                     baglanti.Open();
                 }
-                
+                komutSatiri = "Select kitap_id,tur_adi,kitap_adi,yazar,yayin_evi,sayfa_sayisi From kitaplar,kitap_turleri where kitaplar.tur_id=kitap_turleri.tur_id and kitap_adi like '%" + aranacakKelime + "%'";
+                MySqlDataAdapter dataAdapter = new MySqlDataAdapter(komutSatiri, baglanti);
+                DataTable dataTable = new DataTable();
+                dataAdapter.Fill(dataTable);
+                baglanti.Close();
+                gridKitap.DataSource = dataTable;
             }
             catch (Exception ex)
             {
